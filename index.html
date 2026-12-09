@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Форма — керамическая студия: лепка руками и гончарный круг</title>
+  <meta name="description" content="Индивидуальные занятия в керамической студии «Форма»: лепка руками — 1 800 ₽, гончарный круг — 2 400 ₽. Оставьте заявку, время согласуем после обращения.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Форма — на главную">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Форма</span>
+      </a>
+      <a class="btn btn-small btn-quiet" href="#booking">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Керамическая студия · индивидуальные занятия</p>
+          <h1 id="hero-title">Глина в руках.<br><em>Форма</em>, которая<br>остаётся.</h1>
+          <p class="lead">Два способа поработать с глиной: собрать изделие руками или вытянуть его на гончарном круге. Выберите формат — время согласуем после заявки.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#formats">Выбрать занятие</a>
+            <a class="btn btn-quiet" href="#process">Как проходит</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>Форматы</dt>
+              <dd>Лепка и круг</dd>
+            </div>
+            <div>
+              <dt>Цены</dt>
+              <dd>1 800 и 2 400 ₽</dd>
+            </div>
+            <div>
+              <dt>Время</dt>
+              <dd>Согласуем после заявки</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="hero-media">
+          <img src="photos/clay-hand.jpg" alt="Руки мастера формируют глиняную чашу на деревянном столе" width="1440" height="960" fetchpriority="high">
+          <figcaption class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span><strong>Индивидуально</strong>Время согласуем после обращения</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Коротко о занятиях">
+      <div class="container facts-row">
+        <span>Лепка руками</span>
+        <span class="facts-dot" aria-hidden="true">✦</span>
+        <span>Гончарный круг</span>
+        <span class="facts-dot" aria-hidden="true">✦</span>
+        <span>Индивидуальный формат</span>
+        <span class="facts-dot" aria-hidden="true">✦</span>
+        <span>Время согласуем после заявки</span>
+      </div>
+    </section>
+
+    <section class="section formats" id="formats" aria-labelledby="formats-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Сравните форматы</p>
+          <h2 id="formats-title">Два способа<br>поработать с глиной</h2>
+          <p class="section-lead">Оба занятия индивидуальные. Выберите один формат — он сразу появится в заявке вместе с ценой.</p>
+        </header>
+
+        <div class="format-grid" role="radiogroup" aria-labelledby="formats-title" aria-describedby="format-error">
+          <label class="format-card" data-format-card="hand">
+            <input class="format-input" type="radio" name="format" value="Лепка руками">
+            <span class="format-check" aria-hidden="true"></span>
+            <span class="format-media">
+              <img src="photos/clay-result.jpg" alt="Готовые изделия ручной лепки: чаша, стакан и ваза на льняной ткани" width="1440" height="960" loading="lazy">
+            </span>
+            <span class="format-body">
+              <span class="format-kicker">Формат 01</span>
+              <span class="format-name">Лепка руками</span>
+              <span class="format-desc">Формируете изделие руками, без вращающегося круга. Подходит, если хочется неспешно поработать с глиной и получить вещь с характером.</span>
+              <span class="format-meta">
+                <span class="format-price">1&nbsp;800&nbsp;₽</span>
+                <span class="format-note">за занятие</span>
+              </span>
+              <span class="format-cta">
+                <span class="cta-default">Выбрать этот формат</span>
+                <span class="cta-selected">Формат выбран ✓</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="format-card" data-format-card="wheel">
+            <input class="format-input" type="radio" name="format" value="Гончарный круг">
+            <span class="format-check" aria-hidden="true"></span>
+            <span class="format-media">
+              <img src="photos/clay-wheel.jpg" alt="Мастер формует глиняный сосуд на вращающемся гончарном круге" width="1440" height="960" loading="lazy">
+            </span>
+            <span class="format-body">
+              <span class="format-kicker">Формат 02</span>
+              <span class="format-name">Гончарный круг</span>
+              <span class="format-desc">Формуете изделие на вращающейся поверхности. Подходит, если хочется почувствовать круг, ритм и симметрию формы.</span>
+              <span class="format-meta">
+                <span class="format-price">2&nbsp;400&nbsp;₽</span>
+                <span class="format-note">за занятие</span>
+              </span>
+              <span class="format-cta">
+                <span class="cta-default">Выбрать этот формат</span>
+                <span class="cta-selected">Формат выбран ✓</span>
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <p class="format-error" id="format-error" hidden></p>
+        <p class="format-hint" id="format-hint" aria-live="polite">Формат пока не выбран. <a href="#booking">Перейти к заявке</a></p>
+      </div>
+    </section>
+
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="container process-grid">
+        <div class="process-copy">
+          <p class="eyebrow">Как проходит</p>
+          <h2 id="process-title">От выбора<br>до встречи в студии</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Выбираете формат</h3>
+                <p>Лепка руками или гончарный круг. Цена фиксирована и сразу видна.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Оставляете заявку</h3>
+                <p>Достаточно имени и телефона или email — больше ничего не нужно.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Согласуем время</h3>
+                <p>Студия свяжется с вами, предложит время и ответит на вопросы.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="process-note">Занятие индивидуальное. Время и детали согласуем после заявки.</p>
+        </div>
+        <figure class="process-media">
+          <img src="photos/clay-hero.jpg" alt="Рабочий стол студии с инструментами, глиной и готовыми изделиями" width="1440" height="960" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section studio" id="studio" aria-labelledby="studio-title">
+      <div class="container studio-grid">
+        <figure class="studio-media">
+          <img src="photos/clay-workshop.jpg" alt="Светлая мастерская: деревянные столы, полки с керамикой и гончарный круг" width="1440" height="960" loading="lazy">
+        </figure>
+        <div class="studio-copy">
+          <p class="eyebrow">Студия</p>
+          <h2 id="studio-title">Тёплый свет,<br>дерево и глина</h2>
+          <p class="section-lead">Пространство, где можно спокойно пробовать: без спешки, оценок и ожидания идеального результата с первого раза.</p>
+          <ul class="studio-list">
+            <li>Индивидуальный формат занятия</li>
+            <li>Два способа работы с глиной</li>
+            <li>Время согласуем после заявки</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking" aria-labelledby="booking-title">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow">Заявка</p>
+          <h2 id="booking-title">Оставьте заявку<br>на занятие</h2>
+          <p class="section-lead">Выберите формат, укажите имя и контакт. Студия свяжется с вами, чтобы согласовать время.</p>
+          <div class="selection" aria-live="polite">
+            <span class="selection-label">Ваш выбор</span>
+            <strong id="selection-format">Формат не выбран</strong>
+            <span class="selection-price" id="selection-price"></span>
+            <span class="selection-note">Время согласуем после обращения</span>
+          </div>
+        </div>
+
+        <form class="booking-form" id="booking-form" name="booking" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate data-endpoint="">
+          <input type="hidden" name="form-name" value="booking">
+          <input type="hidden" name="format" id="format-field" value="">
+          <input type="hidden" name="price" id="format-price-field" value="">
+          <p class="sr-only" aria-hidden="true">
+            <label>Не заполнять: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
+
+          <div class="field">
+            <label for="name">Имя <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-error" placeholder="Как к вам обращаться">
+            <p class="field-error" id="name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="contact">Телефон или email <span class="req" aria-hidden="true">*</span></label>
+            <input id="contact" name="contact" type="text" autocomplete="tel" required aria-required="true" aria-describedby="contact-error" placeholder="+7 900 000-00-00 или name@mail.ru">
+            <p class="field-error" id="contact-error" hidden></p>
+          </div>
+
+          <p class="form-note">Обязательные поля отмечены <span aria-hidden="true">*</span><span class="sr-only">звёздочкой</span>.</p>
+          <button class="btn btn-primary btn-submit" type="submit">Отправить заявку</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-privacy">Данные используются только для ответа на заявку и согласования времени.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="#top" aria-label="Форма — на главную">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">Форма</span>
+        </a>
+        <p>Индивидуальные занятия керамикой: лепка руками и гончарный круг.</p>
+      </div>
+      <div class="footer-meta">
+        <p>Время занятий согласуем после заявки.</p>
+        <p>© 2026 Студия «Форма»</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
