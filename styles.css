@@ -99,13 +99,20 @@ input {
 }
 
 .container {
-  width: min(1160px, calc(100% - 2rem));
+  width: min(calc(100% - 2rem), 1320px);
   margin-inline: auto;
 }
 
 @media (min-width: 720px) {
   .container {
-    width: min(1160px, calc(100% - 4rem));
+    width: min(calc(100% - 4rem), 1320px);
+  }
+}
+
+/* На широких экранах держим аккуратные боковые поля в процентах */
+@media (min-width: 1440px) {
+  .container {
+    width: min(92%, 1320px);
   }
 }
 
@@ -177,8 +184,8 @@ input {
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.35rem, 6.4vw, 4.3rem);
-  line-height: 0.99;
+  font-size: clamp(2.3rem, 6.2vw, 3.1rem);
+  line-height: 1.06;
   letter-spacing: -0.025em;
 }
 
@@ -188,10 +195,11 @@ input {
 }
 
 .lead {
-  max-width: 34rem;
-  margin-top: 22px;
-  font-size: 1.05rem;
-  line-height: 1.65;
+  /* 18–20 px, строки не растягиваются */
+  max-width: 54ch;
+  margin-top: 20px;
+  font-size: clamp(1.06rem, 1rem + 0.35vw, 1.22rem);
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -313,16 +321,17 @@ input {
 .section h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2rem, 4.8vw, 3.2rem);
-  line-height: 1.02;
+  /* 36–42 px: контрастная пара к описаниям карточек (15–16 px) */
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 2.6rem);
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
 .section-lead {
-  max-width: 36rem;
+  max-width: 54ch;
   margin-top: 16px;
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -445,14 +454,16 @@ input {
 
 .format-name {
   font-family: var(--font-display);
-  font-size: 1.7rem;
-  line-height: 1.1;
+  font-size: 1.6rem;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
 
 .format-desc {
-  font-size: 0.95rem;
-  line-height: 1.55;
+  /* 15 px — заметно мельче заголовков секций */
+  max-width: 54ch;
+  font-size: 0.94rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -901,6 +912,17 @@ input {
 
   .hero {
     padding-block: 44px 84px;
+  }
+
+  /* Крупный, но плотный заголовок первого экрана: до 64 px */
+  .hero h1 {
+    font-size: clamp(3rem, 1.6rem + 2.6vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+  }
+
+  .lead {
+    margin-top: 24px;
   }
 
   .hero-grid {
