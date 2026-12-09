@@ -295,15 +295,38 @@ input {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 16px;
-  padding-block: 14px;
-  font-size: 0.86rem;
+  gap: 12px 20px;
+  padding-block: 22px;
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1.5;
   color: var(--muted);
 }
 
 .facts-dot {
-  font-size: 0.66rem;
+  font-size: 0.62em;
   color: var(--accent);
+}
+
+/* Узкие экраны: ровная сетка 2×2 вместо рваного переноса с висящими ✦ */
+@media (max-width: 719px) {
+  .facts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    padding-block: 20px;
+    text-align: center;
+  }
+
+  .facts-dot {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .facts-row {
+    gap: 14px 30px;
+    padding-block: 28px;
+  }
 }
 
 /* Sections */
