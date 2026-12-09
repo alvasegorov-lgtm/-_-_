@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  // Эндпоинт Formspree для приёма заявок.
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzegdrzv';
+
   // Единственный источник форматов и цен. Ключ — подпись, она же уходит в письмо.
   const FORMATS = {
     'Лепка руками': { price: 1800 },
@@ -154,6 +157,15 @@
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+
+    // Honeypot _gotcha: виден только ботам. Если поле заполнено — это бот,
+    // тихо останавливаем отправку (Formspree тоже помечает такие заявки как спам).
+    const honeypot = form.elements['_gotcha'];
+    if (honeypot && honeypot.value.trim()) {
+      console.warn('[Форма] Обнаружен бот (honeypot заполнен). Отправка отменена');
+      return;
+    }
+
     clearStatus();
     clearFormatError();
     clearFieldError('name');
@@ -175,37 +187,23 @@
       submittedAt: new Date().toISOString()
     };
 
-    // data-endpoint пустой + локальный просмотр (file:// или localhost) —
-    // показываем локальный статус. На опубликованном сайте шлём в Netlify Forms.
-    const customEndpoint = (form.dataset.endpoint || '').trim();
-    const isLocalPreview =
-      location.protocol === 'file:' ||
-      location.hostname === 'localhost' ||
-      location.hostname === '127.0.0.1';
-    const endpoint = customEndpoint || (isLocalPreview ? '' : '/');
-
-    if (!endpoint) {
-      status.dataset.state = 'success';
-      status.textContent = 'Поля заполнены. В локальном просмотре заявка не отправляется';
-      console.info('[Форма] Локальная заявка:', payload);
-      return;
-    }
-
     submitButton.disabled = true;
     submitButton.textContent = 'Отправляем…';
 
     try {
       const body = new URLSearchParams({
-        'form-name': form.getAttribute('name') || 'booking',
         format: payload.format,
         price: String(payload.price),
         name: payload.name,
         contact: payload.contact
       });
 
-      const response = await fetch(endpoint, {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Accept': 'application/json'
+        },
         body
       });
 

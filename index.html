@@ -191,12 +191,12 @@
           </div>
         </div>
 
-        <form class="booking-form" id="booking-form" name="booking" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate data-endpoint="">
-          <input type="hidden" name="form-name" value="booking">
+        <form class="booking-form" id="booking-form" name="booking" method="POST" action="https://formspree.io/f/xzegdrzv" novalidate>
           <input type="hidden" name="format" id="format-field" value="">
           <input type="hidden" name="price" id="format-price-field" value="">
+          <!-- Скрытое антиспам-поле (honeypot): стандартный _gotcha для Formspree -->
           <p class="sr-only" aria-hidden="true">
-            <label>Не заполнять: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            <label>Не заполнять: <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
           </p>
 
           <div class="field">
