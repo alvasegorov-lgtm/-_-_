@@ -22,6 +22,18 @@
   const priceField = document.getElementById('format-price-field');
   const formatField = document.getElementById('format-field');
   const submitButton = form.querySelector('button[type="submit"]');
+  const gotchaInput = form.elements['_gotcha'];
+
+  // Браузеры иногда подставляют автозаполнение даже в скрытое поле honeypot.
+  // Принудительно очищаем его при загрузке (и после неё — автозаполнение бывает отложенным),
+  // чтобы реальный пользователь не отсекался как бот.
+  const clearGotcha = () => {
+    if (gotchaInput) gotchaInput.value = '';
+  };
+  clearGotcha();
+  window.addEventListener('load', clearGotcha);
+  window.addEventListener('pageshow', clearGotcha);
+  setTimeout(clearGotcha, 500);
 
   const fieldErrors = {
     name: document.getElementById('name-error'),
@@ -158,12 +170,18 @@
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    // Honeypot _gotcha: виден только ботам. Если поле заполнено — это бот,
-    // тихо останавливаем отправку (Formspree тоже помечает такие заявки как спам).
-    const honeypot = form.elements['_gotcha'];
-    if (honeypot && honeypot.value.trim()) {
-      console.warn('[Форма] Обнаружен бот (honeypot заполнен). Отправка отменена');
-      return;
+    // Honeypot _gotcha: заполнен только у ботов. Значение, совпадающее с именем
+    // или контактом, — следы браузерного автозаполнения: просто очищаем его.
+    if (gotchaInput) {
+      const honeypot = gotchaInput.value.trim();
+      const isAutofill = honeypot &&
+        (honeypot === nameInput.value.trim() || honeypot === contactInput.value.trim());
+      if (isAutofill) {
+        gotchaInput.value = '';
+      } else if (honeypot) {
+        console.warn('[Форма] Обнаружен бот (honeypot заполнен). Отправка отменена');
+        return;
+      }
     }
 
     clearStatus();
